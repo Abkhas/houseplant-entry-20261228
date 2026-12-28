@@ -51,6 +51,11 @@ accounted rather than felt, and naming the red flag explained
 the joke the ledger already tells. The shipped line keeps
 "three women" because the count is the owner's shame, not
 the plant's bookkeeping. Kept verbatim otherwise.
+
+Second revision (packaging pass): the validator also rejects
+a line padded with leading or trailing spaces, since the gate
+counts characters and padding would spend them on nothing;
+the shipped line has none, so the output is unchanged.
 """
 
 import os
@@ -81,6 +86,8 @@ def validate_entry_line(line: str) -> str:
         raise ValueError("entry must be exactly one line")
     if not line.strip():
         raise ValueError("entry must not be only white space")
+    if line != line.strip():
+        raise ValueError("entry must not be padded with spaces")
     if not MIN_CHARACTERS <= len(line) <= MAX_CHARACTERS:
         raise ValueError(
             f"entry is {len(line)} characters; "
